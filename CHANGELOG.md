@@ -2,6 +2,21 @@
 
 <!-- version list -->
 
+## v0.1.2 (2026-12-02)
+
+### Bug Fixes
+
+- **deps**: Update trussium pin to v1.30.2
+  ([#27](https://github.com/trussiumhq/trussium-provider-vllm/pull/27),
+  [`38ccb84`](https://github.com/trussiumhq/trussium-provider-vllm/commit/38ccb84e819f6ce8d7ff9c21ef9b8ad679af5b28))
+
+### Chores
+
+- **deps**: Bump opentelemetry-api from 1.45.1 to 1.45.2
+  ([#25](https://github.com/trussiumhq/trussium-provider-vllm/pull/25),
+  [`5b50864`](https://github.com/trussiumhq/trussium-provider-vllm/commit/5b50864f19690dd49f023eea4a8adfc377c64650))
+
+
 ## v0.1.1 (2026-10-25)
 
 ### Bug Fixes
