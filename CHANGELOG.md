@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v0.2.0 (2026-12-02)
+
+### Features
+
+- **chat**: Support multimodal vision content parts
+  ([#29](https://github.com/trussiumhq/trussium-provider-vllm/pull/29),
+  [`da86ece`](https://github.com/trussiumhq/trussium-provider-vllm/commit/da86ecec9ce09ba9477b747403c6427e90296a27))
+
+
 ## v0.1.2 (2026-12-02)
 
 ### Bug Fixes
