@@ -26,3 +26,5 @@ does not install, configure, or discover vLLM. Dynamic loading remains outside
 the package; see Trussium ADR-0008.
 
 Run offline tests with `uv run pytest`.
+
+Targets `trussium` `v1.30.2`.
