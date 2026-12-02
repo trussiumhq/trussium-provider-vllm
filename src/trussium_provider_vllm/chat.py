@@ -10,6 +10,8 @@ from trussium.capabilities.chat import (
     ChatCompletionChoice,
     ChatCompletionRequest,
     ChatCompletionResponse,
+    ChatContentPart,
+    ChatImageContentPart,
     ChatMessage,
     ChatRole,
     ChatStreamDeltaEvent,
@@ -17,6 +19,7 @@ from trussium.capabilities.chat import (
     ChatStreamErrorEvent,
     ChatStreamEvent,
     ChatStreamStartEvent,
+    ChatTextContentPart,
     FinishReason,
     TokenUsage,
 )
@@ -129,15 +132,43 @@ class VLLMChatCapability(ChatCapability):
     def _headers(self) -> dict[str, str]:
         return {"Authorization": f"Bearer {self._api_key}"} if self._api_key else {}
 
-    @staticmethod
-    def _payload(request: ChatCompletionRequest, *, stream: bool) -> dict[str, Any]:
+    @classmethod
+    def _payload(cls, request: ChatCompletionRequest, *, stream: bool) -> dict[str, Any]:
         return {
             "model": request.model,
-            "messages": [message.model_dump(mode="json") for message in request.messages],
+            "messages": [cls._message_payload(message) for message in request.messages],
             "temperature": request.temperature,
             "max_tokens": request.max_output_tokens,
             "stream": stream,
         }
+
+    @classmethod
+    def _message_payload(cls, message: ChatMessage) -> dict[str, Any]:
+        if isinstance(message.content, str):
+            return message.model_dump(mode="json")
+        return {
+            "role": message.role.value,
+            "content": [cls._content_part_payload(part) for part in message.content],
+        }
+
+    @staticmethod
+    def _content_part_payload(part: ChatContentPart) -> dict[str, Any]:
+        if isinstance(part, ChatTextContentPart):
+            return {"type": "text", "text": part.text}
+        if isinstance(part, ChatImageContentPart):
+            image_url = (
+                part.url
+                if part.url is not None
+                else f"data:{part.media_type};base64,{part.data}"
+            )
+            return {
+                "type": "image_url",
+                "image_url": {"url": image_url, "detail": part.detail},
+            }
+        raise VLLMProviderError(
+            f"Unsupported chat content part: {type(part).__name__}",
+            code="vllm_unsupported_content",
+        )
 
     def _normalize_response(self, payload: Mapping[str, Any]) -> ChatCompletionResponse:
         try:
