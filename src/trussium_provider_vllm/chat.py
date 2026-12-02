@@ -157,9 +157,7 @@ class VLLMChatCapability(ChatCapability):
             return {"type": "text", "text": part.text}
         if isinstance(part, ChatImageContentPart):
             image_url = (
-                part.url
-                if part.url is not None
-                else f"data:{part.media_type};base64,{part.data}"
+                part.url if part.url is not None else f"data:{part.media_type};base64,{part.data}"
             )
             return {
                 "type": "image_url",
