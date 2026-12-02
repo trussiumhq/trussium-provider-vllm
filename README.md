@@ -20,11 +20,11 @@ registry.register(
 registry.seal()
 ```
 
-The adapter normalizes JSON and SSE responses, maps bounded HTTP failures,
-preserves provider/model metadata, and does not log credentials or payloads. It
-does not install, configure, or discover vLLM. Dynamic loading remains outside
-the package; see Trussium ADR-0008.
+The adapter normalizes JSON and SSE responses, supports multimodal image
+content parts, maps bounded HTTP failures, preserves provider/model metadata,
+and does not log credentials or payloads. It does not install, configure, or
+discover vLLM. Dynamic loading remains outside the package; see Trussium ADR-0008.
 
 Run offline tests with `uv run pytest`.
 
-Targets `trussium` `v1.30.2`.
+Targets `trussium` `v1.31.0`.

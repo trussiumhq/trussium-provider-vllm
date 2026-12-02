@@ -11,7 +11,7 @@ requires-python = ">=3.12"
 license = { text = "Apache-2.0" }
 dependencies = [
     "httpx>=0.28.0",
-    "trussium @ git+https://github.com/trussiumhq/trussium.git@v1.30.2",
+    "trussium @ git+https://github.com/trussiumhq/trussium.git@v1.31.0",
 ]
 
 [tool.hatch.build.targets.wheel]

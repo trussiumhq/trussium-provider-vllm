@@ -1,6 +1,8 @@
 """Offline contract tests for the vLLM provider plugin."""
 
 import asyncio
+import json
+from typing import Any
 
 import httpx
 from trussium.capabilities.chat import (
@@ -82,3 +84,75 @@ def test_http_errors_are_bounded() -> None:
     events = asyncio.run(collect())
     assert isinstance(events[0], ChatStreamErrorEvent)
     assert events[0].code == "vllm_rate_limited"
+
+
+def test_complete_translates_multimodal_content_parts() -> None:
+    captured: dict[str, Any] = {}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        captured["body"] = json.loads(req.content.decode("utf-8"))
+        return httpx.Response(
+            200,
+            json={
+                "id": "chatcmpl-mm",
+                "model": "qwen-vl",
+                "choices": [
+                    {
+                        "index": 0,
+                        "message": {"role": "assistant", "content": "It shows an editor."},
+                        "finish_reason": "stop",
+                    }
+                ],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+            },
+        )
+
+    client = httpx.AsyncClient(
+        transport=httpx.MockTransport(handler),
+        base_url="http://vllm",
+    )
+    capability = VLLMChatCapability("http://vllm", client=client)
+    mm_request = ChatCompletionRequest.model_validate(
+        {
+            "model": "qwen-vl",
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": "What is on this screen?"},
+                        {
+                            "type": "image",
+                            "data": "aGVsbG8=",
+                            "media_type": "image/png",
+                            "detail": "high",
+                        },
+                        {
+                            "type": "image",
+                            "url": "https://example.com/screen.png",
+                            "detail": "low",
+                        },
+                    ],
+                }
+            ],
+        }
+    )
+
+    response = asyncio.run(capability.complete(mm_request))
+
+    assert response.choices[0].message.content == "It shows an editor."
+    assert captured["body"]["messages"] == [
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": "What is on this screen?"},
+                {
+                    "type": "image_url",
+                    "image_url": {"url": "data:image/png;base64,aGVsbG8=", "detail": "high"},
+                },
+                {
+                    "type": "image_url",
+                    "image_url": {"url": "https://example.com/screen.png", "detail": "low"},
+                },
+            ],
+        }
+    ]
