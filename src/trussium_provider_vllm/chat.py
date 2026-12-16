@@ -140,6 +140,7 @@ class VLLMChatCapability(ChatCapability):
             "temperature": request.temperature,
             "max_tokens": request.max_output_tokens,
             "stream": stream,
+            **({"stream_options": {"include_usage": True}} if stream else {}),
         }
 
     @classmethod
