@@ -9,6 +9,7 @@ from trussium.capabilities.chat import (
     ChatCompletionRequest,
     ChatMessage,
     ChatRole,
+    ChatStreamEndEvent,
     ChatStreamErrorEvent,
     ChatStreamEvent,
 )
@@ -73,6 +74,7 @@ def test_stream_normalizes_sse_lifecycle() -> None:
     events = asyncio.run(collect())
     assert [event.type for event in events] == ["start", "delta", "end"]
     assert captured["body"]["stream_options"] == {"include_usage": True}
+    assert isinstance(events[-1], ChatStreamEndEvent)
     assert events[-1].usage.total_tokens == 3
 
 
