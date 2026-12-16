@@ -9,6 +9,7 @@ from trussium.capabilities.chat import (
     ChatCompletionRequest,
     ChatMessage,
     ChatRole,
+    ChatStreamEndEvent,
     ChatStreamErrorEvent,
     ChatStreamEvent,
 )
@@ -57,7 +58,10 @@ def test_complete_normalizes_vllm_response() -> None:
 
 
 def test_stream_normalizes_sse_lifecycle() -> None:
+    captured: dict[str, Any] = {}
+
     def handler(request: httpx.Request) -> httpx.Response:
+        captured["body"] = json.loads(request.content.decode("utf-8"))
         body = 'data: {"id":"chat-1","model":"qwen","choices":[{"delta":{"content":"hi"},"finish_reason":null}]}\ndata: {"id":"chat-1","model":"qwen","choices":[{"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":2,"completion_tokens":1,"total_tokens":3}}\ndata: [DONE]'
         return httpx.Response(200, text=body, headers={"content-type": "text/event-stream"})
 
@@ -69,6 +73,14 @@ def test_stream_normalizes_sse_lifecycle() -> None:
 
     events = asyncio.run(collect())
     assert [event.type for event in events] == ["start", "delta", "end"]
+    assert captured["body"]["stream_options"] == {"include_usage": True}
+    assert isinstance(events[-1], ChatStreamEndEvent)
+    assert events[-1].usage.total_tokens == 3
+
+
+def test_non_streaming_payload_omits_stream_options() -> None:
+    payload = VLLMChatCapability._payload(request(), stream=False)
+    assert "stream_options" not in payload
 
 
 def test_http_errors_are_bounded() -> None:
