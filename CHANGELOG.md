@@ -2,6 +2,37 @@
 
 <!-- version list -->
 
+## v0.2.1 (2026-12-16)
+
+### Bug Fixes
+
+- Request usage in streaming completions
+  ([#35](https://github.com/trussiumhq/trussium-provider-vllm/pull/35),
+  [`062e718`](https://github.com/trussiumhq/trussium-provider-vllm/commit/062e7181c9a1827b9a4e1bb445be755baf891fba))
+
+- Request usage on vLLM streams
+  ([#35](https://github.com/trussiumhq/trussium-provider-vllm/pull/35),
+  [`062e718`](https://github.com/trussiumhq/trussium-provider-vllm/commit/062e7181c9a1827b9a4e1bb445be755baf891fba))
+
+### Chores
+
+- **deps**: Refresh uv.lock for dependency audit
+  ([#31](https://github.com/trussiumhq/trussium-provider-vllm/pull/31),
+  [`9d07c5d`](https://github.com/trussiumhq/trussium-provider-vllm/commit/9d07c5db072a8a1075c1086b9e0c8b637aa6e4f3))
+
+### Code Style
+
+- **ci**: Format chat.py with ruff
+  ([#33](https://github.com/trussiumhq/trussium-provider-vllm/pull/33),
+  [`574901d`](https://github.com/trussiumhq/trussium-provider-vllm/commit/574901d9a01b024a1a6218586dbf951f7968cab3))
+
+### Testing
+
+- Narrow stream end usage assertion
+  ([#35](https://github.com/trussiumhq/trussium-provider-vllm/pull/35),
+  [`062e718`](https://github.com/trussiumhq/trussium-provider-vllm/commit/062e7181c9a1827b9a4e1bb445be755baf891fba))
+
+
 ## v0.2.0 (2026-12-02)
 
 ### Features
