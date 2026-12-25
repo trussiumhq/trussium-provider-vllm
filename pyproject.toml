@@ -41,12 +41,13 @@ strict = true
 
 [tool.semantic_release]
 version_toml = ["pyproject.toml:project.version"]
+assets = ["uv.lock"]
 branch = "main"
 tag_format = "v{version}"
 commit_message = "chore(release): {version}"
 allow_zero_version = true
 major_on_zero = false
-build_command = "uv build"
+build_command = "uv lock && uv build"
 
 [tool.semantic_release.publish]
 upload_to_pypi = false
