@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v0.2.2 (2027-01-01)
+
+### Bug Fixes
+
+- **ci**: Keep vLLM release lockfile in sync
+  ([#36](https://github.com/trussiumhq/trussium-provider-vllm/pull/36),
+  [`89fa3d5`](https://github.com/trussiumhq/trussium-provider-vllm/commit/89fa3d57241d73651bc0d40e9dd9d8fb4fc9537e))
+
+
 ## v0.2.1 (2026-12-16)
 
 ### Bug Fixes

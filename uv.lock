@@ -1373,7 +1373,7 @@ dependencies = [
 
 [[package]]
 name = "trussium-provider-vllm"
-version = "0.2.1"
+version = "0.2.2"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },
